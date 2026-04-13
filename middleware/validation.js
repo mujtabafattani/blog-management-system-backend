@@ -15,6 +15,7 @@ const loginSchema = Joi.object({
 const postSchema = Joi.object({
   title: Joi.string().required().trim(),
   content: Joi.string().required(),
+  image: Joi.string().allow(null, '').optional(),
   tags: Joi.array().items(Joi.string()).optional(),
   status: Joi.string().valid('draft', 'published').optional()
 });
